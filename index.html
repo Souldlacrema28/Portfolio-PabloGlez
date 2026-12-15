@@ -556,7 +556,7 @@ const CASES=[
 // Logos: cuando tengas permiso, cambia por {n:'Nombre',logo:'logos/archivo.svg'}
 const BRANDS=['SOMOS','Laverny 1930','Un Tardeo Tonto','Solart','Mappa','Clínicas Ageless','Clínica Naranjo','Duke Shops','PUNTO','Grupo GR','Serinmo','MAZAL','NU Santa Cruz','SAMA','Miama Club','EMEC','Thr33 Events','Ático NH','Venture Group','Papagayo'].map(n=>({n}));
 const SKILLS=[['Aftermovies & edición','Ritmo, color, montaje'],['Motion graphics','Animación 2D y piezas de marca'],['Sonido','Diseño sonoro y mezcla'],['3D & VFX','Escenas, composición y efectos'],['Diseño gráfico','Identidad y brand books'],['Fotografía','Retrato, moda, espacios y producto']];
-const LINKS=[{t:'souldlacrema@gmail.com',h:'mailto:souldlacrema@gmail.com'},{t:'Instagram · @souldlacrema_visions',h:'https://www.instagram.com/souldlacrema_visions/'}];
+const LINKS=[{t:'souldlacrema@gmail.com',h:'mailto:souldlacrema@gmail.com'},{t:'+34 657 260 111',h:'tel:+34657260111'},{t:'Instagram · @souldlacrema_visions',h:'https://www.instagram.com/souldlacrema_visions/'}];
 const ME='me.jpg'; // tu foto
 /* =================================================================== */
 
@@ -776,7 +776,7 @@ $('#cases').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b
 /* ---------- Marcas, bio, contacto ---------- */
 $('#brands').innerHTML=BRANDS.map(b=>`<div>${b.logo?`<img src="${esc(b.logo)}" alt="${esc(b.n)}" style="max-height:48px;width:auto;filter:grayscale(1) brightness(1.6)">`:esc(b.n)}</div>`).join('');
 $('#skills').innerHTML=SKILLS.map(([a,b])=>`<div class="skill"><b>${a}</b><span>${b}</span></div>`).join('');
-$('#links').innerHTML=LINKS.map(l=>l.h?`<a class="pill" href="${esc(l.h)}" target="_blank" rel="noopener">${esc(l.t)} ${ICO_ARROW}</a>`:`<span class="pill" style="opacity:.5">${esc(l.t)} · pendiente</span>`).join('');
+$('#links').innerHTML=LINKS.map(l=>l.h?`<a class="pill" href="${esc(l.h)}"${/^https?:/.test(l.h)?' target="_blank" rel="noopener"':''}>${esc(l.t)} ${ICO_ARROW}</a>`:`<span class="pill" style="opacity:.5">${esc(l.t)} · pendiente</span>`).join('');
 if(ME)$('#me').innerHTML=`<img src="${esc(ME)}" alt="Pablo González">`;
 $('#yr').textContent=new Date().getFullYear();
 }
