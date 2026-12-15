@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pablo González · Portfolio</title>
+<meta name="claude:search" content="Portfolio web de un artista audiovisual: banner a pantalla completa con vídeos en secuencia, secciones de festivales, spots, motion graphics, redes, gastronomía y 3D con reproductor propio, mosaico de fotografía con filtros y casos de branding con brand books. Estilo oscuro casi negro con acento violeta lavanda, grano y tipografía Syne. Parecido a la web de un director o estudio de motion design.">
+<meta name="description" content="Pablo González, artista audiovisual de Canarias. Motion graphics, aftermovies, spots, diseño de marca y fotografía.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marca: colores sacados de la factura de Souldlacrema */
+  --bg:#0b0b0d; --panel:#16141a; --panel2:#1d1a23; --ink:#ecebe8; --mute:#9b98a3;
+  --vi:#b9a9ff; --vi2:#8f7bf0; --vi-deep:#2a2147; --line:#2a2731;
+  --display:'Syne','Arial Black',system-ui,sans-serif;
+  --body:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--vi);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;margin:0}
+h2,h3{overflow-wrap:break-word}
+html,body{overflow-x:clip}
+.lab{font:700 12px/1 var(--display);letter-spacing:.32em;text-transform:uppercase;color:var(--vi)}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(64px,9vw,128px)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px);transition:background .3s,backdrop-filter .3s}
+.nav.solid{background:rgba(11,11,13,.82);backdrop-filter:blur(12px)}
+.brand{font:800 15px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0}
+.nav ul a{font:600 13px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--mute);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:760px){.nav ul li:not(.keep){display:none}}
+@media(max-width:480px){.nav ul{display:none}.brand{font-size:14px}}
+
+/* Hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#050407;isolation:isolate}
+.hero video,.hero canvas.glow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{opacity:0;transition:opacity 1.2s ease}
+.hero video.on{opacity:1}
+.grain{position:absolute;inset:-60px;pointer-events:none;opacity:.16;mix-blend-mode:screen;z-index:2;background-size:256px 256px;animation:gr .6s steps(5) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-37px,21px)}40%{transform:translate(19px,-44px)}60%{transform:translate(-52px,-13px)}80%{transform:translate(31px,48px)}100%{transform:translate(0,0)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,11,13,.7) 0%,rgba(11,11,13,0) 24%,rgba(11,11,13,0) 52%,rgba(11,11,13,.92) 100%)}
+/* Banner: imagen de branding, flechas, puntos clicables */
+.hero{cursor:pointer}
+.hero .himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;z-index:0}
+.hero .himg.on{opacity:1;animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.harr{position:absolute;top:50%;z-index:6;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(236,235,232,.3);background:rgba(11,11,13,.35);backdrop-filter:blur(8px);color:var(--ink);display:grid;place-items:center;opacity:.75;transition:opacity .2s,border-color .2s,color .2s}
+.harr:hover{opacity:1;border-color:var(--vi);color:var(--vi)}
+.harr svg{width:20px;height:20px}
+.harr.prev{left:max(2vw,12px)}.harr.next{right:max(2vw,12px)}
+.dots button{padding:10px 0;background:none;border:0;cursor:pointer;display:block}
+.dots button:hover i,.dots button:focus-visible i{background:rgba(255,255,255,.45)}
+@media(max-width:760px){.harr{width:42px;height:42px;margin-top:-21px;top:38%}}
+.hero-in{position:absolute;inset:auto 0 0;z-index:5;padding:0 max(5vw,16px) clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+.hero h1{font-size:clamp(34px,6vw,116px);letter-spacing:-.02em;line-height:.88;text-transform:uppercase}
+.hero h1 span{display:block;color:var(--vi)}
+.hero p.role{margin:18px 0 0;font:400 clamp(15px,1.5vw,19px)/1.5 var(--body);color:#d7d4df;max-width:40ch}
+.now{display:grid;gap:12px;justify-items:end;text-align:right;max-width:340px}
+.now small{font:600 11px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.now b{font:700 18px/1.2 var(--display)}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{display:block;width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;position:relative}
+.dots i span{display:block;position:absolute;inset:0;background:var(--vi);transform-origin:left;transform:scaleX(0)}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(236,235,232,.28);font:700 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;background:rgba(11,11,13,.35);backdrop-filter:blur(8px);transition:background .2s,border-color .2s,color .2s;text-decoration:none}
+.pill:hover{border-color:var(--vi);color:var(--vi)}
+.pill.solid{background:var(--vi);color:#0b0b0d;border-color:var(--vi)}
+.pill.solid:hover{background:var(--ink);border-color:var(--ink);color:#0b0b0d}
+.pill svg{width:16px;height:16px}
+@media(max-width:760px){.hero h1{font-size:8.8vw}.hero-in{grid-template-columns:1fr}.now{justify-items:start;text-align:left}.hbtns{justify-content:flex-start}}
+.scrollcue{position:absolute;left:50%;bottom:18px;z-index:5;width:1px;height:44px;background:linear-gradient(var(--vi),transparent);animation:cue 2.4s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){.scrollcue{display:none}}
+
+/* Marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:48px;animation:mq 38s linear infinite;font:800 clamp(22px,3vw,40px)/1 var(--display);text-transform:uppercase}
+.marq div span:nth-child(even){color:var(--vi);-webkit-text-stroke:0}
+.marq div span:nth-child(odd){color:transparent;-webkit-text-stroke:1px var(--mute)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-bottom:clamp(32px,4vw,56px)}
+.head h2{font-size:clamp(38px,6vw,84px);text-transform:uppercase;letter-spacing:-.01em;margin-top:14px}
+.head p{color:var(--mute);max-width:42ch;margin:0}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+
+/* Categories */
+.cats{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.cat{position:relative;border-radius:18px;overflow:hidden;background:var(--panel);min-height:320px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate;text-decoration:none;border:1px solid var(--line);transition:border-color .3s}
+.cat:nth-child(1),.cat:nth-child(2){grid-column:span 6;min-height:420px}
+.cat:nth-child(n+3){grid-column:span 4}
+.cat .bg{position:absolute;inset:0;z-index:-1;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cat .bg img,.cat .bg video{width:100%;height:100%;object-fit:cover;opacity:.55}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(11,11,13,.96) 5%,rgba(11,11,13,.55) 45%,rgba(11,11,13,.2) 100%)}
+.cat:hover{border-color:var(--vi)}
+.cat:hover .bg{transform:scale(1.06)}
+.cat h3{font-size:clamp(22px,2.2vw,36px);text-transform:uppercase}
+.cat:nth-child(n+3) h3{font-size:clamp(20px,1.7vw,28px)}
+.cat .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:14px}
+.cat .go{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(236,235,232,.3);display:grid;place-items:center;transition:background .25s,color .25s,border-color .25s}
+.cat:hover .go{background:var(--vi);border-color:var(--vi);color:#0b0b0d}
+.cat .n{position:absolute;top:20px;right:22px;font:800 13px/1 var(--display);letter-spacing:.2em;color:var(--vi)}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}.cat:nth-child(n){grid-column:span 1;min-height:280px}.cat:nth-child(1){grid-column:span 2}}
+@media(max-width:560px){.cats{grid-template-columns:1fr}.cat:nth-child(n){grid-column:span 1;min-height:260px}}
+
+/* Art fallback for cards without poster */
+.art{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 120% at var(--x,30%) var(--y,20%),var(--c1,#3b2d78),transparent 60%),radial-gradient(80% 90% at 90% 100%,var(--c2,#b9a9ff33),transparent 70%),#100e14}
+.art::after{content:attr(data-w);position:absolute;left:-4%;bottom:-6%;font:800 clamp(80px,14vw,200px)/.8 var(--display);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(185,169,255,.18);white-space:nowrap}
+
+/* Featured strip */
+.feat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,32%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--vi-deep) transparent}
+.feat>*{scroll-snap-align:start}
+.ctrls{display:flex;gap:10px}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .2s,color .2s}
+.rbtn:hover{border-color:var(--vi);color:var(--vi)}
+.rbtn svg{width:18px;height:18px}
+
+/* Video cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.vc{display:block;text-align:left;width:100%}
+.vc .th{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:border-color .3s}
+.vc .th img,.vc .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.vc .th video{opacity:0}
+.vc:hover .th video.ready{opacity:1}
+.vc:hover .th{border-color:var(--vi)}
+.vc:hover .th img{transform:scale(1.05)}
+.vc .play{position:absolute;left:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:rgba(11,11,13,.55);backdrop-filter:blur(6px);border:1px solid rgba(236,235,232,.3);display:grid;place-items:center;transition:background .25s,color .25s,transform .25s;z-index:2}
+.vc:hover .play{background:var(--vi);color:#0b0b0d;transform:scale(1.08)}
+.vc .play svg{width:18px;height:18px;margin-left:2px}
+.vc .fmt{position:absolute;top:14px;right:14px;z-index:2;font:700 10px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:rgba(11,11,13,.6);color:var(--vi)}
+.vc h4{margin:16px 0 4px;font:700 19px/1.2 var(--display)}
+.vc p{margin:0;color:var(--mute);font-size:14px}
+
+/* Photo mosaic */
+.mosaic{columns:4 260px;column-gap:10px;padding-inline:10px}
+.mosaic figure{margin:0 0 10px;break-inside:avoid;position:relative;border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--panel)}
+.mosaic figure img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.ph{display:grid;place-items:center;color:var(--mute);font:600 12px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:16px;position:relative;overflow:hidden}
+.ph .art::after{display:none}
+.ph span{position:relative}
+.note{color:var(--mute);font-size:13px;margin:18px 0 0;padding-inline:max(5vw,16px)}
+
+/* Design / brand books */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.case .cv{position:relative;aspect-ratio:4/3}
+.case .tx{padding:22px}
+.case h3{font-size:24px;text-transform:uppercase}
+.case p{color:var(--mute);margin:8px 0 0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font:600 11px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:#cfcbd9}
+@media(max-width:900px){.cases{grid-template-columns:1fr}}
+
+/* Brands */
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.brands div{min-height:120px;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px;text-align:center;font:800 clamp(16px,1.6vw,21px)/1.1 var(--display);text-transform:uppercase;color:#77737f;transition:color .3s,background .3s}
+.brands div:hover{color:var(--vi);background:var(--panel)}
+
+/* Bio */
+.bio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.bio .big{font:700 clamp(26px,3.2vw,44px)/1.18 var(--display);margin:18px 0 0}
+.bio .big em{font-style:normal;color:var(--vi)}
+.bio .txt p{font-size:17px;color:#cfcbd6;max-width:62ch;margin:0 0 18px}
+.skills{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.skill b{font:700 19px/1.2 var(--display)}
+.skill span{color:var(--mute);font-size:14px;text-align:right}
+@media(max-width:900px){.bio{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--panel);border-top:1px solid var(--line);position:relative;overflow:hidden}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,360px);gap:clamp(32px,6vw,80px);align-items:end}
+.foot h2{font-size:clamp(30px,4.4vw,68px);text-transform:uppercase;line-height:.9}
+.foot h2 span{color:var(--vi)}
+.me{aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;background:var(--panel2);border:1px solid var(--line)}
+.me img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+.me:hover img{filter:none}
+.me::after{transition:opacity .6s}.me:hover::after{opacity:0}
+.me::after{content:"";position:absolute;inset:0;background:var(--vi);mix-blend-mode:multiply;opacity:.25}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(48px,6vw,88px);padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}.me{max-width:320px}}
+
+/* Category page */
+.page{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.page.open{transform:none;visibility:visible}
+.page .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(5vw,16px);background:rgba(11,11,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.page .hd{padding-block:clamp(48px,7vw,96px) clamp(28px,4vw,48px)}
+.page h2{font-size:clamp(30px,7.5vw,110px);text-transform:uppercase;line-height:.9;margin-top:16px}
+.page .hd p{color:var(--mute);max-width:56ch;font-size:17px;margin:20px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto}
+#back{flex:none}
+@media(max-width:560px){#back{font-size:0;gap:0;padding:0 14px}#back svg{width:18px;height:18px}}
+.tabs a{flex:none;font:700 11px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;padding:12px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--mute)}
+.tabs a.on{background:var(--vi);color:#0b0b0d;border-color:var(--vi)}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:clamp(32px,6vw,72px);text-align:center;color:var(--mute)}
+.empty b{display:block;font:800 22px/1.2 var(--display);color:var(--ink);margin-bottom:8px}
+
+/* Player */
+.pl{position:fixed;inset:0;z-index:80;background:rgba(6,5,8,.96);display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;visibility:hidden;transition:opacity .35s}
+.pl.open{opacity:1;visibility:visible}
+.pl .ptop{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(3vw,16px)}
+.pl .ptop h3{font-size:clamp(18px,2vw,24px)}
+.pl .ptop small{display:block;color:var(--mute);font:400 13px/1.4 var(--body);margin-top:4px}
+.stage{position:relative;display:grid;place-items:center;padding:0 max(3vw,16px);min-height:0}
+.stage video{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;background:#000;box-shadow:0 30px 120px -20px rgba(185,169,255,.25)}
+.stage iframe{width:min(100%,calc((100svh - 200px)*16/9));aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+.stage .msg{max-width:520px;text-align:center;color:var(--mute)}
+.stage .msg b{display:block;color:var(--ink);font:800 22px/1.2 var(--display);margin-bottom:10px}
+.stage .big{position:absolute;inset:0;margin:auto;width:88px;height:88px;border-radius:50%;background:var(--vi);color:#0b0b0d;display:grid;place-items:center;transition:opacity .25s,transform .25s}
+.stage .big svg{width:30px;height:30px;margin-left:4px}
+.stage.playing .big{opacity:0;transform:scale(.8);pointer-events:none}
+.bar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto auto;align-items:center;gap:clamp(6px,1.4vw,16px);padding:14px max(3vw,16px) max(18px,env(safe-area-inset-bottom))}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
+.ib:hover{background:var(--panel2);color:var(--vi)}
+.ib svg{width:20px;height:20px}
+.seek{position:relative;height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.seek .tr{position:relative;width:100%;height:4px;border-radius:2px;background:#2d2935;overflow:hidden;transition:height .2s}
+.seek:hover .tr{height:7px}
+.seek .bf{position:absolute;inset:0;background:#4a4458;transform-origin:left;transform:scaleX(0)}
+.seek .fl{position:absolute;inset:0;background:var(--vi);transform-origin:left;transform:scaleX(0)}
+.time{font:500 13px/1 var(--body);color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vol{width:90px;accent-color:var(--vi)}
+@media(max-width:600px){.vol,.hide-s{display:none}.bar{grid-template-columns:auto minmax(0,1fr) auto auto auto}}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:85;background:rgba(6,5,8,.97);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s;padding:56px 16px}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-height:100%;max-width:100%;border-radius:6px}
+.lb .x{position:absolute;top:12px;right:12px}
+.lb .pv{position:absolute;left:12px;top:50%;translate:0 -50%}
+.lb .nx{position:absolute;right:12px;top:50%;translate:0 -50%}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+.cat .bg img{position:absolute;inset:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding-inline:max(5vw,16px)}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:700 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:background .2s,color .2s,border-color .2s}
+.chips button:hover{color:var(--ink);border-color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--vi);color:#0b0b0d;border-color:var(--vi)}
+.mosaic figure{display:block;width:100%;padding:0;border:0}
+.mosaic figure figcaption{position:absolute;left:10px;bottom:10px;font:600 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;border-radius:999px;background:rgba(11,11,13,.7);color:var(--vi);opacity:0;transition:opacity .3s}
+.mosaic figure:hover figcaption{opacity:1}
+.pgal{columns:4 220px;column-gap:12px;margin-top:40px}
+.pgal figure{margin:0 0 12px}
+.subh{font:800 clamp(22px,2.4vw,30px)/1.1 var(--display);text-transform:uppercase;margin:56px 0 18px}
+.case{cursor:pointer;text-align:left;padding:0;width:100%}
+.case .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.case:hover .cv img{transform:scale(1.04)}
+.case:hover{border-color:var(--vi)}
+.cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case .cv{aspect-ratio:16/8}
+@media(max-width:700px){.cases{grid-template-columns:1fr}.case .cv{aspect-ratio:4/3}}
+@media(max-width:560px){.brands{grid-template-columns:1fr 1fr}.brands div{min-height:84px;font-size:13px;padding:12px}}
+.lb figcaption{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:var(--mute);font-size:14px}
+.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero .poster.on{opacity:1}
+/* Ajustes móvil (al final para que manden) */
+@media(max-width:560px){.head h2{font-size:7.4vw}.page h2{font-size:8.6vw}.foot h2{font-size:8.4vw}.skill{grid-template-columns:1fr!important;display:grid;gap:4px}.skill span{text-align:left}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">Pablo González</a>
+  <ul>
+    <li><a href="#trabajo">Trabajo</a></li>
+    <li><a href="#fotografia">Fotografía</a></li>
+    <li><a href="#branding">Branding</a></li>
+    <li><a href="#bio">Bio</a></li>
+    <li class="keep"><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <canvas class="glow" id="glow" aria-hidden="true"></canvas>
+  <img class="poster" id="hpost" alt="" aria-hidden="true">
+  <video id="hv1" playsinline muted preload="auto" aria-hidden="true"></video>
+  <video id="hv2" playsinline muted preload="metadata" aria-hidden="true"></video>
+  <img class="himg" id="himg" alt="" aria-hidden="true">
+  <button class="harr prev" id="hPrev" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="harr next" id="hNext" aria-label="Vídeo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div>
+      <h1>Pablo<span>González</span></h1>
+      <p class="role">Artista audiovisual · Canarias. Aftermovies, spots, motion graphics, fotografía, sonido y diseño de marca.</p>
+    </div>
+    <div class="now">
+      <small>Reproduciendo</small>
+      <b id="nowT">Showreel</b>
+      <div class="dots" id="dots"></div>
+      <div class="hbtns">
+        <button class="pill" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="sndw" d="m23 9-6 6m0-6 6 6"/></svg><span>Activar sonido</span></button>
+        <button class="pill solid" id="heroOpen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Ver completo</button>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue"></div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="band" id="trabajo">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab">Trabajo</span><h2>Lo que hago</h2></div>
+      <p>Cada sección abre todos los proyectos de esa disciplina. Pulsa cualquier pieza para verla con su sonido original.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab">Selección</span><h2>Piezas destacadas</h2></div>
+      <div class="ctrls"><button class="rbtn" id="fPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><button class="rbtn" id="fNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></div>
+    </div>
+    <div class="feat" id="feat" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band" id="fotografia" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab">Fotografía</span><h2>Mirada fija</h2></div>
+      <p>Retrato, moda, espacios y gastronomía. Todas las fotos a la vez: baja para recorrerlas y pulsa una para verla a pantalla completa.</p>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="mosaic" id="mosaic"></div>
+</section>
+
+<section class="band" id="branding">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab">Diseño gráfico</span><h2>Branding y brand books</h2></div>
+      <p>Identidades completas para restaurantes, clubs y eventos: concepto, nombre, logotipo, sistema gráfico y manual de uso. Pulsa una marca para ver sus páginas.</p>
+    </div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section class="band" id="marcas" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab">Clientes</span><h2>Han confiado en mí</h2></div>
+    </div>
+    <div class="brands" id="brands"></div>
+  </div>
+</section>
+
+<section class="band" id="bio" style="background:var(--panel)">
+  <div class="wrap bio">
+    <div>
+      <span class="lab">Bio</span>
+      <p class="big">Soy Pablo González, artista audiovisual de <em>Canarias</em>. Cuento historias con imagen, movimiento y sonido.</p>
+    </div>
+    <div class="txt">
+      <p>Me formé a la vez en varias disciplinas: sonido, motion graphics, diseño gráfico y efectos visuales. Por eso entiendo cada proyecto como una pieza completa, donde el ritmo del montaje, el diseño sonoro y la identidad visual nacen juntos y no por separado.</p>
+      <p>He trabajado para festivales, clubs y eventos, capturando lo que pasa en la pista y convirtiéndolo en aftermovies que se sienten; y para agencias de diseño, creando vídeos de marca, piezas animadas y campañas para clientes muy distintos, de la moda a la gastronomía.</p>
+      <p>Hoy trabajo como freelance. Colaboro con marcas, agencias y promotoras que buscan una pieza con carácter, de la idea a la entrega final.</p>
+      <div class="skills" id="skills"></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap band">
+    <div class="foot">
+      <div>
+        <span class="lab">Contacto</span>
+        <h2 style="margin-top:16px">¿Hacemos<br>algo <span>juntos</span>?</h2>
+        <div class="links" id="links"></div>
+      </div>
+      <div class="me" id="me"><div class="art ph" style="--c1:#3a2c74"><span>Tu foto aquí</span></div></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Pablo González · Artista audiovisual</span><span>Tenerife, Canarias</span></div>
+  </div>
+</footer>
+
+<section class="page" id="page" aria-hidden="true">
+  <div class="top">
+    <button class="pill" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Volver</button>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+  <div class="wrap">
+    <div class="hd"><span class="lab" id="pLab"></span><h2 id="pTitle"></h2><p id="pDesc"></p></div>
+    <div class="vgrid" id="pGrid"></div>
+    <div id="pImgs"></div>
+    <div style="height:96px"></div>
+  </div>
+</section>
+
+<div class="pl" id="pl" role="dialog" aria-modal="true" aria-labelledby="plT">
+  <div class="ptop">
+    <div><h3 id="plT"></h3><small id="plS"></small></div>
+    <button class="ib" id="plX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="bar" id="bar">
+    <button class="ib hide-s" id="bPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zm3.5 7L19 5v14z"/></svg></button>
+    <button class="ib" id="bPlay" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" fill="currentColor" id="bPlayI"><path d="M7 4v16l13-8z"/></svg></button>
+    <div class="seek" id="seek" role="slider" aria-label="Posición" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="tr"><div class="bf" id="sBf"></div><div class="fl" id="sFl"></div></div></div>
+    <span class="time" id="tm">0:00 / 0:00</span>
+    <button class="ib" id="bMute" aria-label="Silenciar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="bMuteW" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+    <input type="range" class="vol" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
+    <button class="ib" id="bFs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen">
+  <img id="lbI" alt="">
+  <figcaption id="lbC"></figcaption>
+  <button class="ib x" id="lbX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <button class="ib pv" id="lbP" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="ib nx" id="lbN" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+
+<script>
+{
+/* ===================== CONTENIDO (editar aquí) ===================== */
+// MEDIA: carpeta o URL donde viven videos/, posters/, fotos/, thumbs/ y brand/.
+// Si más adelante subes los vídeos a un CDN (Cloudflare R2, Bunny...), pon aquí su URL base.
+const MEDIA='';
+const CATS=[
+  {id:'festivales',name:'Festivales & clubbing',short:'Festivales',desc:'Aftermovies, promos y cartelería para festivales, clubs y fiestas. Lo que pasa en la pista, contado desde dentro.'},
+  {id:'spots',name:'Spots',short:'Spots',desc:'Campañas y lanzamientos para marcas: formato panorámico, cinemascope y vertical para redes.'},
+  {id:'motion',name:'Motion graphics',short:'Motion',desc:'Vídeos de marca, presentaciones de identidad, carteles animados y contenido para pantallas LED.'},
+  {id:'redes',name:'Redes sociales',short:'Redes',desc:'Reels y piezas cortas pensadas para el scroll: ritmo, gancho y marca en segundos.'},
+  {id:'gastronomia',name:'Gastronomía',short:'Gastro',desc:'Aftermovies de restaurante y fotografía de producto: platos, barra y ambiente.'},
+  {id:'3d',name:'3D & VFX',short:'3D',desc:'Escenas 3D, entornos y composición con efectos visuales.'},
+  {id:'foto',name:'Fotografía',short:'Foto',link:'#fotografia',bg:'thumbs/modelaje__simon-meteoradigital-v4-22.jpg'},
+  {id:'branding',name:'Branding',short:'Branding',link:'#branding',bg:'brand/mazal-2.jpg'}
+];
+// f: formato que se muestra en la tarjeta.
+const V=[
+  {id:'un-tardeo-tonto',t:'Un Tardeo Tonto',s:'Aftermovie · 4K',c:'festivales',y:2026,f:'4K'},
+  {id:'laverny-exclusive',t:'Laverny Exclusive',s:'Aftermovie · Cinemascope 4K',c:'festivales',y:2025,f:'Cinemascope'},
+  {id:'malianteo',t:'Malianteo',s:'Aftermovie panorámico',c:'festivales',y:2025,f:'Panorámico'},
+  {id:'solart-emotivo',t:'Solart',s:'Promo emotivo · 4K',c:'festivales',y:2026,f:'4K'},
+  {id:'mappa-desde-dentro',t:'Mappa',s:'Desde dentro · 4K',c:'festivales',y:2026,f:'4K'},
+  {id:'summer-opening',t:'Summer Opening',s:'Aftermovie · Pasarela',c:'festivales',y:2026,f:'Reel'},
+  {id:'franky-rizardo',t:'Franky Rizardo',s:'Teaser All Stars Edition · Solart',c:'festivales',y:2026,f:'Reel'},
+  {id:'laverny-escudo',t:'Laverny 1930 · Escudo',s:'Spot panorámico',c:'spots',y:2026,f:'Panorámico'},
+  {id:'laverny-isla',t:'Laverny 1930 · ISLA',s:'Spot panorámico',c:'spots',y:2025,f:'Panorámico'},
+  {id:'hector-couto-laverny',t:'Héctor Couto × Laverny',s:'Teaser del drop · 4K',c:'spots',y:2025,f:'Panorámico'},
+  {id:'laverny-panuelos',t:'Laverny 1930 · Pañuelos',s:'Promo web',c:'spots',y:2026,f:'Panorámico'},
+  {id:'ageless-navidad',t:'Clínicas Ageless',s:'Campaña de Navidad',c:'spots',y:2026,f:'Reel'},
+  {id:'ageless-carnavales',t:'Clínica Ageless',s:'Promo Carnavales',c:'spots',y:2026,f:'Reel'},
+  {id:'exotic-connect',t:'Exotic Connect',s:'Branding video para SOMOS',c:'motion',y:2026,f:'Full HD'},
+  {id:'somos-color',t:'Somos Color',s:'Branding video',c:'motion',y:2026,f:'Full HD'},
+  {id:'clinica-naranjo',t:'Clínica Naranjo',s:'Video branding para SOMOS',c:'motion',y:2025,f:'Full HD'},
+  {id:'grupo-gr',t:'Grupo GR',s:'Presentación de identidad',c:'motion',y:2025,f:'Motion'},
+  {id:'emec-poster',t:'EMEC',s:'Cartel animado',c:'motion',y:2026,f:'Reel'},
+  {id:'dukeshops-led',t:'Duke Shops',s:'Animación para pantalla LED 2304×160',c:'motion',y:2026,f:'LED'},
+  {id:'dukeshops-experiencia',t:'Duke Shops',s:'Post Experiencia · 4K',c:'redes',y:2026,f:'4K'},
+  {id:'la-guarda-ramos',t:'La Guarda Ramos',s:'Cápsula Navidad para SOMOS',c:'redes',y:2025,f:'Reel'},
+  {id:'utt-halloween',t:'Un Tardeo Tonto',s:'Promo Halloween',c:'redes',y:2026,f:'Reel'},
+  {id:'punto-aftermovie',t:'PUNTO',s:'Aftermovie panorámico',c:'gastronomia',y:2026,f:'Panorámico'},
+  {id:'starwars-apocalyptic',t:'Apocalyptic',s:'Escena 3D',c:'3d',y:2025,f:'3D'}
+];
+// Banner de arriba, en este orden. Vídeos: clip de 15 s en hero/<id>.mp4 (at = segundo del vídeo completo donde empieza el clip).
+// Imágenes de branding: img + link; duran 6 s.
+const HERO=[
+  {id:'punto-aftermovie',at:0},
+  {id:'mappa-desde-dentro',at:0},
+  {id:'un-tardeo-tonto',at:36},
+  {id:'hector-couto-laverny',at:0},
+  {id:'laverny-isla',at:0},
+  {id:'starwars-apocalyptic',at:0},
+  {id:'solart-emotivo',at:0},
+  {id:'malianteo',at:6},
+  {id:'laverny-escudo',at:0},
+  {img:'brand/mazal-2.jpg',t:'MAZAL',s:'Brand book',link:'#branding'},
+  {img:'brand/sama-3.jpg',t:'SAMA',s:'Brand book',link:'#branding'},
+  {img:'brand/nu-2.jpg',t:'NU Santa Cruz',s:'Identidad',link:'#branding'}
+];
+// Fotos. g: grupo del filtro. c: categoría donde también aparece (opcional).
+const P=(f,g,alt,c)=>({f,g,alt,c});
+const PHOTOS=[
+  P('modelaje__simon-meteoradigital-v4-22','moda','Retrato de estudio, Meteora Digital'),
+  P('artistica__lauri-rojo-2026-57','artistica','Sesión ROJO'),
+  P('modelaje__dsc03875','moda','Retrato sobre fondo naranja'),
+  P('artistica__conju-ciara-coche-lalaguna','artistica','Sesión en coche clásico, La Laguna'),
+  P('modelaje__web-sesion-isla-laverny1930-190','moda','Campaña ISLA, Laverny 1930'),
+  P('artistica__djconjurer-sesion-prebelgium-2026-40','artistica','DJ Conjurer, sesión Pre-Belgium'),
+  P('modelaje__dsc04506','moda','Retrato sobre fondo azul'),
+  P('artistica__dbrio-3','artistica','Sesión DBRIO'),
+  P('modelaje__sesion-siampark-laverny1930-04082025-169','moda','Laverny 1930 en Siam Park'),
+  P('artistica__lauri-rojo-2026-6','artistica','Sesión ROJO'),
+  P('modelaje__prem-ghazy-sesion-presskit-2026-46','moda','Press kit Ghazy'),
+  P('artistica__monaly-lass-11','artistica','Monaly & Lass'),
+  P('modelaje__web-sesion-escudo-laverny1930-100','moda','Campaña Escudo, Laverny 1930'),
+  P('artistica__dbrio-6','artistica','Sesión DBRIO'),
+  P('modelaje__dsc03976','moda','Retrato sobre fondo naranja'),
+  P('artistica__photography-3','artistica','Fotografía de autor'),
+  P('modelaje__simon-meteoradigital-v4-25','moda','Retrato de estudio, Meteora Digital'),
+  P('modelaje__web-sesion-isla-laverny1930-62','moda','Campaña ISLA, Laverny 1930'),
+  P('artistica__monaly-lass-12','artistica','Monaly & Lass'),
+  P('modelaje__prem-ghazy-sesion-presskit-2026-62','moda','Press kit Ghazy'),
+  P('modelaje__sesion-clinica-lauranaveiras-10062026-100','moda','Equipo Clínica Laura Naveiras'),
+  P('modelaje__sesion-clinica-lauranaveiras-10062026','moda','Equipo Clínica Laura Naveiras'),
+  P('modelaje__dsc05230','moda','Sesión de moda'),
+  P('modelaje__dsc05463','moda','Sesión de moda'),
+  P('modelaje__dsc05490','moda','Sesión de moda'),
+  P('gastronomia__plato-1','gastro','Fotografía de plato','gastronomia'),
+  P('gastronomia__plato-2','gastro','Fotografía de plato','gastronomia'),
+  P('gastronomia__plato-3','gastro','Fotografía de plato','gastronomia'),
+  P('gastronomia__plato-4','gastro','Fotografía de plato','gastronomia'),
+  P('gastronomia__plato-5','gastro','Fotografía de plato','gastronomia'),
+  P('gastronomia__plato-6','gastro','Fotografía de cóctel','gastronomia'),
+  P('inmobiliaria__serinmo-dron-12','espacios','Fotografía con dron, Serinmo'),
+  P('inmobiliaria__clinica-ageless-2026-04','espacios','Clínica Ageless'),
+  P('inmobiliaria__serinmo-sesion-piso-rubenmarichal-7-15','espacios','Vivienda, Serinmo'),
+  P('inmobiliaria__sesion-clinica-lauranaveiras-10062026-84','espacios','Clínica Laura Naveiras'),
+  P('inmobiliaria__serinmo-sesion-piso-01','espacios','Interior, Serinmo'),
+  P('inmobiliaria__clinica-ageless-2026','espacios','Clínica Ageless'),
+  P('inmobiliaria__serinmo-sesion-piso-rubenmarichal-7-3','espacios','Vivienda, Serinmo'),
+  P('inmobiliaria__serinmo-sesion-piso-02-4','espacios','Interior, Serinmo'),
+  P('inmobiliaria__previofotos-serinmo-piso-calleholanda-tabaiba-2','espacios','Vivienda en Tabaiba, Serinmo'),
+  P('inmobiliaria__clinica-ageless-2026-02','espacios','Clínica Ageless'),
+  P('inmobiliaria__serinmo-sesion-piso-03-4','espacios','Interior, Serinmo')
+];
+// Imágenes que solo salen dentro de una categoría
+const EXTRA=[
+  P('posters__mappafest-1774484507914-864x1080','cartel','Cartel Mappa Fest','festivales'),
+  P('posters__sq-frankyrizardo-allstars-edition-solart-26122026','cartel','Cartel Franky Rizardo · Solart','festivales'),
+  P('posters__sq-fulllineup-lavernyprivee-bulan-04122026','cartel','Cartel Laverny Privée · Bulan','festivales'),
+  P('posters__sq-hellstorm-miamaclub-20062026','cartel','Cartel HellStorm · Miama Club','festivales'),
+  P('3d__souldlacrema-store-4k-part','3d','Tienda 3D, render 4K','3d')
+];
+const GROUPS=[['todo','Todo'],['moda','Moda y retrato'],['artistica','Artística'],['espacios','Espacios e interiores'],['gastro','Gastronomía']];
+const CASES=[
+  {id:'mazal',t:'MAZAL',s:'Nightlife identity · Mystique night club',y:2026,tags:['Naming','Logotipo','Brand identity'],n:4,cover:2},
+  {id:'nu',t:'NU Santa Cruz',s:'Brand book · Nocturnal japanese omakase & lounge',y:2026,tags:['Brand book','Isotipo','Tono de marca'],n:4,cover:2},
+  {id:'sama',t:'SAMA',s:'Brand book · The mediterranean identity',y:2026,tags:['Brand book','Concepto','Valores'],n:4,cover:3},
+  {id:'utt',t:'Un Tardeo Tonto',s:'Imagen corporativa',y:2026,tags:['Identidad','Eventos'],n:4,cover:1}
+];
+// Logos: cuando tengas permiso, cambia por {n:'Nombre',logo:'logos/archivo.svg'}
+const BRANDS=['SOMOS','Laverny 1930','Un Tardeo Tonto','Solart','Mappa','Clínicas Ageless','Clínica Naranjo','Duke Shops','PUNTO','Grupo GR','Serinmo','MAZAL','NU Santa Cruz','SAMA','Miama Club','EMEC','Thr33 Events','Ático NH','Venture Group','Papagayo'].map(n=>({n}));
+const SKILLS=[['Aftermovies & edición','Ritmo, color, montaje'],['Motion graphics','Animación 2D y piezas de marca'],['Sonido','Diseño sonoro y mezcla'],['3D & VFX','Escenas, composición y efectos'],['Diseño gráfico','Identidad y brand books'],['Fotografía','Retrato, moda, espacios y producto']];
+const LINKS=[{t:'Email',h:''},{t:'Instagram',h:''},{t:'Vimeo',h:''}]; // rellena h con tus enlaces
+const ME='me.jpg'; // tu foto
+/* =================================================================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=v=>`${MEDIA}videos/${v.id}.mp4`, poster=v=>`${MEDIA}posters/${v.id}.jpg`;
+const full=p=>`${MEDIA}fotos/${p.f}.jpg`, thumb=p=>`${MEDIA}thumbs/${p.f}.jpg`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HUES=[['#3b2d78','#b9a9ff44'],['#2a1f5c','#8f7bf055'],['#45307f','#d8ceff33'],['#22193f','#b9a9ff55']];
+const art=(w,i)=>{const h=HUES[i%HUES.length];return `<div class="art" data-w="${esc(w)}" style="--c1:${h[0]};--c2:${h[1]};--x:${20+(i*37)%60}%;--y:${10+(i*23)%50}%"></div>`};
+const PLAYI='<path d="M7 4v16l13-8z"/>',PAUSEI='<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';
+const ICO_ARROW='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+
+/* ---------- Grano violeta ---------- */
+{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256),d=im.data;
+for(let i=0;i<d.length;i+=4){const n=Math.random()*255;d[i]=n*.78;d[i+1]=n*.72;d[i+2]=n;d[i+3]=255}g.putImageData(im,0,0);
+$('#grain').style.backgroundImage=`url(${c.toDataURL()})`}
+
+/* ---------- Luz de fondo mientras carga el vídeo ---------- */
+const glow=$('#glow'),cx=glow.getContext('2d');
+let gw=0,gh=0,heroLive=false;const t0=performance.now();
+function sizeGlow(){gw=glow.width=Math.max(1,Math.round(glow.clientWidth/4));gh=glow.height=Math.max(1,Math.round(glow.clientHeight/4))}
+sizeGlow();const glowObs=new ResizeObserver(sizeGlow);glowObs.observe(glow);
+function drawGlow(now){
+  if(heroLive)return;
+  const t=(now-t0)/1000;cx.fillStyle='#050407';cx.fillRect(0,0,gw,gh);
+  [[.25,.35,.55,'185,169,255',.55],[.75,.6,.6,'120,92,230',.6],[.55,.15,.4,'236,235,232',.12],[.4,.85,.5,'70,48,150',.7]].forEach(([x,y,r,c,a],i)=>{
+    const px=gw*(x+Math.sin(t*.13+i*2)*.12),py=gh*(y+Math.cos(t*.11+i)*.12),rr=Math.max(gw,gh)*r;
+    const g=cx.createRadialGradient(px,py,0,px,py,rr);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=g;cx.fillRect(0,0,gw,gh)});
+  if(!reduce)requestAnimationFrame(drawGlow);
+}
+requestAnimationFrame(drawGlow);
+
+/* ---------- Banner: clips de 15 s + branding, con flechas y puntos ---------- */
+const HS=HERO.map(h=>h.img?{...h,img:MEDIA+h.img}:{...h,v:V.find(v=>v.id===h.id)}).filter(h=>h.img||h.v);
+const HVL=HS.filter(h=>h.v).map(h=>h.v);
+const hv=[$('#hv1'),$('#hv2')],himg=$('#himg'),IMG_MS=6000;
+let hi=0,cur=0,soundOn=false,imgT=null,imgStart=0,imgRaf=0,swapTok=0,heroVis=true;
+const canPlay=()=>heroVis&&!document.getElementById('pl').classList.contains('open')&&!document.getElementById('page').classList.contains('open');
+function heroResume(){if(!canPlay())return;HS[hi].img?go(hi):hv[cur].play().catch(()=>{})}
+const hsrc=h=>`${MEDIA}hero/${h.id}.mp4`,hpo=h=>h.img||`${MEDIA}hero/${h.id}.jpg`;
+$('#dots').innerHTML=HS.map((h,i)=>`<button type="button" data-i="${i}" aria-label="${esc((h.v?h.v.t:h.t))}"><i><span></span></i></button>`).join('');
+const dots=[...document.querySelectorAll('#dots span')];
+const hpost=$('#hpost');hpost.onload=()=>hpost.classList.add('on');hpost.src=hpo(HS[0]);
+function setNow(){const h=HS[hi];$('#nowT').textContent=h.v?`${h.v.t} — ${h.v.s}`:`${h.t} — ${h.s}`;
+  $('#heroOpen').lastChild.textContent=h.v?'Ver completo':'Ver branding';
+  dots.forEach((d,i)=>{d.style.transform=i<hi?'scaleX(1)':'scaleX(0)'})}
+function prep(el,h){if(!h||!h.v)return;const u=hsrc(h);if(el.dataset.u!==u){el.dataset.u=u;el.src=u;el.load()}}
+function clearImg(){clearTimeout(imgT);cancelAnimationFrame(imgRaf);himg.classList.remove('on')}
+function go(i){
+  const tok=++swapTok;hi=(i+HS.length)%HS.length;const h=HS[hi];setNow();clearImg();
+  const nxt=HS[(hi+1)%HS.length];
+  if(h.img){
+    hv.forEach(e=>{e.pause();e.classList.remove('on')});
+    himg.classList.remove('on');void himg.offsetWidth;himg.src=h.img;himg.classList.add('on');heroLive=true;hpost.classList.remove('on');
+    imgStart=performance.now();
+    const step=n=>{if(tok!==swapTok)return;const p=Math.min(1,(n-imgStart)/IMG_MS);dots[hi].style.transform=`scaleX(${p})`;if(p<1)imgRaf=requestAnimationFrame(step)};imgRaf=requestAnimationFrame(step);
+    imgT=setTimeout(()=>{if(tok===swapTok)go(hi+1)},IMG_MS);
+    if(nxt.v)prep(hv[1-cur],nxt);
+    return;
+  }
+  const a=hv[1-cur].dataset.u===hsrc(h)?hv[1-cur]:hv[cur].dataset.u===hsrc(h)?hv[cur]:hv[1-cur];
+  const b=a===hv[0]?hv[1]:hv[0];
+  prep(a,h);try{a.currentTime=0}catch(e){}a.muted=!soundOn;
+  if(!canPlay()){cur=hv.indexOf(a);a.classList.add('on');b.classList.remove('on');b.pause();return}
+  a.play().then(()=>{if(tok!==swapTok)return;heroLive=true;cur=hv.indexOf(a);a.classList.add('on');b.classList.remove('on');b.pause();hpost.classList.remove('on');
+    setTimeout(()=>{if(tok===swapTok&&nxt.v)prep(b,nxt)},2500)}).catch(()=>{});
+}
+hv.forEach(el=>{
+  el.addEventListener('ended',()=>{if(el===hv[cur]&&!HS[hi].img)go(hi+1)});
+  el.addEventListener('timeupdate',()=>{if(el===hv[cur]&&!HS[hi].img&&el.duration)dots[hi].style.transform=`scaleX(${el.currentTime/el.duration})`});
+});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){e.stopPropagation();go(+b.dataset.i)}});
+$('#hPrev').onclick=e=>{e.stopPropagation();go(hi-1)};
+$('#hNext').onclick=e=>{e.stopPropagation();go(hi+1)};
+setNow();go(0);
+const snd=$('#snd');
+snd.onclick=e=>{e.stopPropagation();soundOn=!soundOn;hv.forEach(e=>e.muted=!soundOn);snd.setAttribute('aria-pressed',soundOn);snd.querySelector('span').textContent=soundOn?'Silenciar':'Activar sonido';
+  $('#sndw').setAttribute('d',soundOn?'M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14':'m23 9-6 6m0-6 6 6');if(!HS[hi].img)hv[cur].play().catch(()=>{})};
+function heroOpen(){const h=HS[hi];
+  if(h.img){document.querySelector(h.link).scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  clearImg();openPlayer(HVL,HVL.indexOf(h.v),(h.at||0)+(hv[cur].currentTime||0))}
+$('#heroOpen').onclick=e=>{e.stopPropagation();heroOpen()};
+$('#top').addEventListener('click',e=>{if(e.target.closest('a,button,.nav'))return;heroOpen()});
+{let tx=0,ty=0;const T=$('#top');T.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+ T.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(hi+(dx<0?1:-1))},{passive:true})}
+const heroObs=new IntersectionObserver(([e])=>{heroVis=e.isIntersecting;if(!heroLive||HS[hi].img)return;heroVis?heroResume():hv[cur].pause()},{threshold:.15});heroObs.observe($('#top'));
+
+/* ---------- Nav y marquee ---------- */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const mw=['Aftermovies','Spots','Motion graphics','Fotografía','Sonido','3D & VFX','Branding'];
+$('#marq').innerHTML=[...mw,...mw].map(w=>`<span>${w}</span>`).join('');
+
+/* ---------- Categorías ---------- */
+const imgsOf=c=>PHOTOS.concat(EXTRA).filter(p=>p.c===c);
+$('#cats').innerHTML=CATS.map((c,i)=>{
+  const vids=V.filter(v=>v.c===c.id),imgs=imgsOf(c.id);
+  const bg=c.bg?MEDIA+c.bg:(vids[0]?poster(vids[0]):'');
+  const meta=c.id==='foto'?`${PHOTOS.length} fotos`:c.id==='branding'?`${CASES.length} marcas`:[vids.length&&`${vids.length} ${vids.length>1?'vídeos':'vídeo'}`,imgs.length&&`${imgs.length} ${imgs.length>1?'imágenes':'imagen'}`].filter(Boolean).join(' · ');
+  return `<a class="cat" href="${c.link||'#'+c.id}">
+    <div class="bg">${art(c.short,i)}${bg?`<img src="${esc(bg)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>
+    <span class="n">${String(i+1).padStart(2,'0')}</span>
+    <h3>${esc(c.name)}</h3>
+    <div class="meta"><span>${esc(meta)}</span><span class="go">${ICO_ARROW}</span></div></a>`}).join('');
+
+/* ---------- Tarjetas de vídeo ---------- */
+const card=(v,i,list)=>`<button class="vc" data-i="${i}" data-l="${list}">
+  <div class="th">${art(v.t.split(' ')[0],i)}<img src="${poster(v)}" alt="" loading="lazy" onerror="this.remove()"><video muted playsinline preload="none" data-src="${src(v)}"></video>
+  <span class="fmt">${esc(v.f)}</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span></div>
+  <h4>${esc(v.t)}</h4><p>${esc(v.s)} · ${v.y}</p></button>`;
+const FEAT=['un-tardeo-tonto','laverny-escudo','solart-emotivo','exotic-connect','hector-couto-laverny','punto-aftermovie','malianteo','summer-opening','laverny-isla'];
+const LISTS={feat:FEAT.map(id=>V.find(v=>v.id===id))};
+$('#feat').innerHTML=LISTS.feat.map((v,i)=>card(v,i,'feat')).join('');
+$('#fPrev').onclick=()=>$('#feat').scrollBy({left:-$('#feat').clientWidth*.8,behavior:'smooth'});
+$('#fNext').onclick=()=>$('#feat').scrollBy({left:$('#feat').clientWidth*.8,behavior:'smooth'});
+$('#feat').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#fNext').click();if(e.key==='ArrowLeft')$('#fPrev').click()});
+
+/* vista previa al pasar el ratón */
+document.addEventListener('pointerover',e=>{const c=e.target.closest('.vc');if(!c||e.pointerType!=='mouse')return;const vd=c.querySelector('video');if(!vd)return;
+  if(!vd.src){vd.src=vd.dataset.src;vd.addEventListener('loadeddata',()=>{vd.currentTime=Math.min(8,vd.duration/3||0);vd.classList.add('ready')},{once:true});vd.addEventListener('error',()=>vd.remove(),{once:true})}
+  vd.play().catch(()=>{});
+  c.addEventListener('pointerleave',()=>vd.pause(),{once:true})});
+document.addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c)return;openPlayer(LISTS[c.dataset.l],+c.dataset.i,0)});
+
+/* ---------- Página de categoría (#festivales, #spots...) ---------- */
+const page=$('#page');const IMGL={};
+const fig=(p,i,list)=>`<figure data-i="${i}" data-l="${list}" tabindex="0" role="button" aria-label="Ver ${esc(p.alt)}"><img src="${thumb(p)}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.alt)}</figcaption></figure>`;
+function route(){
+  const id=location.hash.slice(1),c=CATS.find(x=>x.id===id&&!x.link);
+  if(!c){if(page.classList.contains('open')){page.classList.remove('open');page.setAttribute('aria-hidden','true');document.body.style.overflow='';heroResume()}return}
+  const list=V.filter(v=>v.c===c.id),imgs=imgsOf(c.id);LISTS.page=list;IMGL.page=imgs;
+  $('#pLab').textContent=[list.length&&`${list.length} ${list.length>1?'vídeos':'vídeo'}`,imgs.length&&`${imgs.length} ${imgs.length>1?'imágenes':'imagen'}`].filter(Boolean).join(' · ');
+  $('#pTitle').textContent=c.name;$('#pDesc').textContent=c.desc;
+  $('#tabs').innerHTML=CATS.filter(x=>!x.link).map(x=>`<a href="#${x.id}" class="${x.id===id?'on':''}">${esc(x.short)}</a>`).join('');
+  $('#pGrid').innerHTML=list.map((v,i)=>card(v,i,'page')).join('');
+  $('#pImgs').innerHTML=imgs.length?`<h3 class="subh">${c.id==='festivales'?'Cartelería':'Imágenes'}</h3><div class="pgal mosaic" style="padding:0">${imgs.map((p,i)=>fig(p,i,'page')).join('')}</div>`:'';
+  hv.forEach(e=>e.pause());clearImg();page.classList.add('open');page.setAttribute('aria-hidden','false');page.scrollTop=0;document.body.style.overflow='hidden';
+  const tab=$('#tabs .on');tab&&tab.scrollIntoView({inline:'center',block:'nearest'});
+}
+addEventListener('hashchange',route);route();
+$('#back').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);route();$('#trabajo').scrollIntoView()};
+
+/* ---------- Reproductor ---------- */
+const pl=$('#pl'),stage=$('#stage');let PL=[],pi=0,vid=null,lastFocus=null;
+const fmt=s=>isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'0:00';
+function openPlayer(list,i,at){
+  PL=list;pi=i;lastFocus=document.activeElement;hv.forEach(e=>e.pause());
+  pl.classList.add('open');document.body.style.overflow='hidden';load(at||0);$('#plX').focus();
+}
+function load(at){
+  const v=PL[pi];$('#plT').textContent=v.t;$('#plS').textContent=`${v.s} · ${v.y}`;
+  stage.classList.remove('playing');$('#bar').style.visibility='';
+  stage.innerHTML=`<video playsinline preload="auto" poster="${poster(v)}"></video><button class="big" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>`;
+  vid=stage.querySelector('video');vid.volume=+$('#vol').value;
+  vid.addEventListener('error',()=>{$('#bar').style.visibility='hidden';stage.innerHTML=`<div class="msg"><b>No se pudo cargar el vídeo</b>Revisa la conexión e inténtalo de nuevo.</div>`},{once:true});
+  vid.src=src(v);
+  vid.addEventListener('loadedmetadata',()=>{if(at)vid.currentTime=at},{once:true});
+  vid.addEventListener('play',()=>{stage.classList.add('playing');$('#bPlayI').innerHTML=PAUSEI});
+  vid.addEventListener('pause',()=>{stage.classList.remove('playing');$('#bPlayI').innerHTML=PLAYI});
+  vid.addEventListener('timeupdate',tick);vid.addEventListener('progress',tick);
+  vid.addEventListener('ended',()=>{if(pi<PL.length-1){pi++;load(0)}});
+  vid.addEventListener('click',toggle);
+  stage.querySelector('.big').onclick=play;
+  play();
+}
+function play(){vid&&vid.play().catch(()=>{})}
+function toggle(){vid&&(vid.paused?play():vid.pause())}
+function tick(){if(!vid||!vid.duration)return;const p=vid.currentTime/vid.duration;$('#sFl').style.transform=`scaleX(${p})`;
+  if(vid.buffered.length)$('#sBf').style.transform=`scaleX(${vid.buffered.end(vid.buffered.length-1)/vid.duration})`;
+  $('#tm').textContent=`${fmt(vid.currentTime)} / ${fmt(vid.duration)}`;$('#seek').setAttribute('aria-valuenow',Math.round(p*100))}
+function closePlayer(){if(vid)vid.pause();vid=null;stage.innerHTML='';pl.classList.remove('open');if(!page.classList.contains('open'))document.body.style.overflow='';if(heroLive)heroResume();lastFocus&&lastFocus.focus()}
+$('#plX').onclick=closePlayer;$('#bPlay').onclick=toggle;
+$('#bPrev').onclick=()=>{if(vid&&vid.currentTime>3){vid.currentTime=0}else if(pi>0){pi--;load(0)}};
+$('#bMute').onclick=()=>{if(!vid)return;vid.muted=!vid.muted;$('#bMuteW').style.opacity=vid.muted?.15:1};
+$('#vol').oninput=e=>{if(vid){vid.volume=+e.target.value;vid.muted=false;$('#bMuteW').style.opacity=1}};
+$('#bFs').onclick=()=>{try{if(document.fullscreenElement){document.exitFullscreen()}else if(vid&&vid.requestFullscreen){vid.requestFullscreen().catch(()=>{})}else if(vid&&vid.webkitEnterFullscreen){vid.webkitEnterFullscreen()}}catch(e){}};
+const seek=$('#seek');
+function seekTo(e){if(!vid||!vid.duration)return;const r=seek.getBoundingClientRect();vid.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*vid.duration}
+seek.addEventListener('pointerdown',e=>{seek.setPointerCapture(e.pointerId);seekTo(e);seek.onpointermove=seekTo});
+seek.addEventListener('pointerup',()=>seek.onpointermove=null);
+seek.addEventListener('keydown',e=>{if(!vid)return;if(e.key==='ArrowRight')vid.currentTime+=5;if(e.key==='ArrowLeft')vid.currentTime-=5});
+
+/* ---------- Visor de imágenes ---------- */
+const lb=$('#lb');let LBL=[],li=0;
+function openLb(list,i){LBL=list;li=i;showLb();lb.classList.add('open');document.body.style.overflow='hidden';$('#lbX').focus()}
+function showLb(){const p=LBL[li];$('#lbI').src=p.full||full(p);$('#lbI').alt=p.alt||'';$('#lbC').textContent=`${p.alt||''}  ·  ${li+1} / ${LBL.length}`}
+function stepLb(d){li=(li+d+LBL.length)%LBL.length;showLb()}
+function closeLb(){lb.classList.remove('open');if(!page.classList.contains('open'))document.body.style.overflow=''}
+$('#lbX').onclick=closeLb;$('#lbP').onclick=()=>stepLb(-1);$('#lbN').onclick=()=>stepLb(1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('click',e=>{const f=e.target.closest('figure[data-l]');if(f)openLb(IMGL[f.dataset.l],+f.dataset.i)});
+document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('figure[data-l]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(IMGL[f.dataset.l],+f.dataset.i)}});
+
+addEventListener('keydown',e=>{
+  if(pl.classList.contains('open')){if(e.key==='Escape')closePlayer();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}if(e.key==='ArrowRight'&&e.target!==seek&&vid)vid.currentTime+=5;if(e.key==='ArrowLeft'&&e.target!==seek&&vid)vid.currentTime-=5;return}
+  if(lb.classList.contains('open')){if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1);return}
+  if(e.key==='Escape'&&page.classList.contains('open'))$('#back').click();
+});
+
+/* ---------- Fotografía (mosaico con filtros) ---------- */
+let grp='todo';
+const MIX=(()=>{const q=GROUPS.slice(1).map(([k])=>PHOTOS.filter(p=>p.g===k)),out=[];while(q.some(x=>x.length))q.forEach(x=>x.length&&out.push(x.shift()));return out})();
+function renderMosaic(){
+  const list=grp==='todo'?MIX:PHOTOS.filter(p=>p.g===grp);IMGL.home=list;
+  $('#mosaic').innerHTML=list.map((p,i)=>fig(p,i,'home')).join('');
+  $('#chips').innerHTML=GROUPS.map(([k,n])=>`<button data-g="${k}" aria-pressed="${k===grp}">${n} <span style="opacity:.6">${k==='todo'?PHOTOS.length:PHOTOS.filter(p=>p.g===k).length}</span></button>`).join('');
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;renderMosaic()});
+renderMosaic();
+
+/* ---------- Branding ---------- */
+$('#cases').innerHTML=CASES.map((c,i)=>`<button class="case" data-c="${i}"><div class="cv">${art(c.t,i+1)}<img src="${MEDIA}brand/${c.id}-${c.cover}.jpg" alt="" loading="lazy"></div>
+  <div class="tx"><span class="lab">${c.y}</span><h3 style="margin-top:10px">${esc(c.t)}</h3><p>${esc(c.s)}</p><div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></button>`).join('');
+$('#cases').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b)return;const c=CASES[+b.dataset.c];
+  openLb(Array.from({length:c.n},(_,k)=>({full:`${MEDIA}brand/${c.id}-${k+1}.jpg`,alt:`${c.t} · página ${k+1}`})),0)});
+
+/* ---------- Marcas, bio, contacto ---------- */
+$('#brands').innerHTML=BRANDS.map(b=>`<div>${b.logo?`<img src="${esc(b.logo)}" alt="${esc(b.n)}" style="max-height:48px;width:auto;filter:grayscale(1) brightness(1.6)">`:esc(b.n)}</div>`).join('');
+$('#skills').innerHTML=SKILLS.map(([a,b])=>`<div class="skill"><b>${a}</b><span>${b}</span></div>`).join('');
+$('#links').innerHTML=LINKS.map(l=>l.h?`<a class="pill" href="${esc(l.h)}" target="_blank" rel="noopener">${esc(l.t)} ${ICO_ARROW}</a>`:`<span class="pill" style="opacity:.5">${esc(l.t)} · pendiente</span>`).join('');
+if(ME)$('#me').innerHTML=`<img src="${esc(ME)}" alt="Pablo González">`;
+$('#yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
